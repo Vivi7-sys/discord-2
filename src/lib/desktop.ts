@@ -8,7 +8,7 @@ export type AudioSelection =
   | { mode: "app"; selected: string };
 
 type DesktopBridge = {
-  isDesktop: true;
+  isDesktop: true; perApp: boolean;
   audio: {
     listApps: () => Promise<AudioApp[]>;
     setSelection: (sel: AudioSelection) => Promise<boolean>;

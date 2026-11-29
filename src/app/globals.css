@@ -1651,6 +1651,14 @@ body {
   .room .stream.stream-active > .stream-player-bar { transition: none; }
 }
 
+/* Esconde o cursor junto com os controles do player, após 3 s parado.
+   As condições espelham a regra que esconde a barra: se a barra continua
+   visível (foco do teclado ou confirmação de áudio), o cursor também continua. */
+.room .stream.stream-active.stream-controls-hidden:not(:focus-visible):not(:has(:focus-visible)):not(:has(.audio-verification)),
+.room .stream.stream-active.stream-controls-hidden:not(:focus-visible):not(:has(:focus-visible)):not(:has(.audio-verification)) .stream-video {
+  cursor: none;
+}
+
 .share-dialog { color: var(--text); background: #141519; border: 1px solid #36373d; border-radius: 12px; padding: 24px; width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; }
 .share-dialog::backdrop { background: rgb(0 0 0 / 70%); }
 .share-dialog h2 { margin: 0 0 12px; font-size: 1.2rem; }

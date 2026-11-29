@@ -28,6 +28,8 @@ const DESKTOP_HINTS: Record<DesktopAudio, string> = {
   none: "A transmissão será feita sem áudio.",
 };
 
+const perApp = getDesktop()?.perApp ?? true;
+
 export default function ShareDialog(props: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [ownAudioSupported] = useState(() => typeof navigator !== "undefined" && Boolean(
@@ -123,7 +125,7 @@ export default function ShareDialog(props: Props) {
             ["system", "Sistema inteiro"],
             ["app", "Aplicativo específico"],
             ["none", "Somente vídeo — sem áudio"],
-          ] as const).map(([value, label]) => (
+          ] as const).filter(([value]) => value !== "app" || perApp).map(([value, label]) => (
             <label key={value} className="share-audio-option">
               <input type="radio" name="desktop-audio" value={value}
                 checked={desktopAudio === value} onChange={() => setDesktopAudio(value)} />
@@ -131,7 +133,7 @@ export default function ShareDialog(props: Props) {
             </label>
           ))}
           <p role="status">{DESKTOP_HINTS[desktopAudio]}</p>
-          {desktopAudio !== "none" && (
+          {perApp && desktopAudio !== "none" && (
             <div className="share-audio-list" role="group" aria-label="Aplicativos com áudio">
               {knownList.length === 0 && (
                 <p className="share-audio-muted">Nada está tocando agora. A lista atualiza sozinha.</p>
